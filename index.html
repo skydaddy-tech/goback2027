@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go Back 겨울연합수련회</title>
+<meta name="claude:search" content="2027 부울경 청년대학생 겨울연합수련회 '찬양 그리고 고백(Go Back)' 홈페이지입니다. 바다 사진 위의 큰 제목, 강사 사진 카드 갤러리, 날짜별 일정표, 회비·환불 안내, 수련회·스텝 신청 버튼, 협력 찬양팀 로고, 포스터, 오시는 길, 자주 묻는 질문으로 구성됩니다. 큰 타이포와 넓은 여백, 반투명 상단 메뉴, 둥근 카드의 제품 소개 페이지 스타일입니다.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, quiet and premium like a product launch page
+   IDEA a product page for one event: one big statement, facts in large numerals, galleries of people
+   PICTURE the aerial sea photo, full bleed in the hero; speaker portraits as tall rounded cards
+   COLOUR white / #f5f5f7 bands with black bands for contrast, one action blue #0071e3, sea teal for gradients
+   TYPE system SF and Apple SD Gothic Neo, Noto Sans KR fallback; heavy titles, quiet grey body
+   LAYOUT centred statements, full-width bands, horizontal card galleries, bento tiles; stack below 734px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--alt:light-dark(#f5f5f7,#101010);--card:light-dark(#fff,#1d1d1f);--ink:light-dark(#1d1d1f,#f5f5f7);--sub:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#424245);--blue:#0071e3;--link:light-dark(#0066cc,#2997ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
+img{max-width:100%;display:block}[hidden]{display:none!important}
+.nw{display:inline-block;white-space:nowrap}
+p,li,dd,.lead,.lb,.sm,.ln span,.card p,.tl .d{text-wrap:pretty}
+h1,h2,h3,.verse,.ap p,.pnote,.grp,.intro{text-wrap:balance}
+@media(max-width:734px){br.bk{display:none}}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.w{max-width:980px;margin:0 auto;padding:0 max(22px,4vw)}
+.band{padding:clamp(72px,10vw,128px) 0}
+@media(max-width:734px){.band{padding:64px 0}.head{margin-bottom:32px}}.alt{background:var(--alt)}.dark{background:#000;color:#f5f5f7;--sub:#86868b;--line:#424245;--card:#1d1d1f;--link:#2997ff}
+h2{font-size:clamp(32px,5.6vw,56px);line-height:1.07;letter-spacing:-.03em;margin:0;font-weight:700;text-wrap:balance}
+.lead{font-size:clamp(19px,2.3vw,24px);line-height:1.38;color:var(--sub);margin:12px 0 0;font-weight:500;letter-spacing:-.015em;text-wrap:balance}
+.head{margin-bottom:clamp(36px,5vw,56px)}.c{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:980px;background:var(--blue);color:#fff;font-size:17px;font-weight:500;border:1px solid var(--blue);cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn:hover{text-decoration:none;background:#0077ed}
+.btn.ghost{background:transparent;color:var(--link);border-color:currentColor}
+.btn.ghost:hover{background:var(--link);color:#fff;border-color:var(--link)}
+.more{white-space:nowrap}.more::after{content:" ›"}
+
+/* motion */
+@keyframes kb{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-2%,-1.5%,0)}}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes flow{to{background-position:200% 50%}}
+@keyframes wave{to{transform:translateX(-50%)}}
+@keyframes pan{from{background-position:center 40%,40% 50%}to{background-position:center 40%,60% 50%}}
+.hero picture img{animation:kb 22s ease-in-out infinite alternate;transform-origin:30% 50%}
+.hero .txt>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .txt>*:nth-child(2){animation-delay:.12s}.hero .txt>*:nth-child(3){animation-delay:.24s}.hero .txt>*:nth-child(4){animation-delay:.36s}.hero .txt>*:nth-child(5){animation-delay:.48s}
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:70px;z-index:2;overflow:hidden;pointer-events:none}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
+.waves .w1{animation:wave 18s linear infinite;opacity:.45}.waves .w2{animation:wave 11s linear infinite reverse;opacity:.75}.waves .w3{animation:wave 26s linear infinite}
+.hl b,.verse em{background-size:200% 100%;animation:flow 6s linear infinite}
+.hl b{background-image:linear-gradient(110deg,#0a7d8c,#0071e3,#3fc1cf,#0a7d8c)}
+.verse em{background-image:linear-gradient(90deg,#3fd0d8,#2997ff,#9fe7ee,#3fd0d8)}
+.ap.a{animation:pan 20s ease-in-out infinite alternate}
+.card img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.05)}
+.tile,.lg{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.tile:hover,.lg:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.motion .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.motion .rv.in{opacity:1;transform:none}
+.tl li{transition:background .3s}
+@media (prefers-reduced-motion:reduce){.motion .rv{opacity:1;transform:none}.waves{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+nav .w{display:flex;align-items:center;gap:24px;height:52px;max-width:1024px}
+.brand{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}.brand:hover{text-decoration:none}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{color:var(--ink);opacity:.8;font-size:12px;white-space:nowrap}.links a:hover{opacity:1;text-decoration:none}
+nav .btn{min-height:28px;padding:0 12px;font-size:12px}
+.mbtn{display:none;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;margin-right:-10px;place-items:center}
+.mbtn i{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:transform .25s}
+.mbtn i::before,.mbtn i::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:currentColor;transition:transform .25s}
+.mbtn i::before{top:-6px}.mbtn i::after{top:6px}
+nav.open .mbtn i{background:transparent}nav.open .mbtn i::before{transform:translateY(6px) rotate(45deg)}nav.open .mbtn i::after{transform:translateY(-6px) rotate(-45deg)}
+.mmenu{display:none}
+@media(max-width:834px){.links{display:none}nav .btn{margin-left:auto}.mbtn{display:grid}
+ nav.open .mmenu{display:block;position:absolute;left:0;right:0;top:52px;background:var(--bg);border-top:1px solid var(--line);padding:8px max(22px,4vw) 24px;height:calc(100svh - 52px);overflow:auto}
+ .mmenu a{display:block;color:var(--ink);font-size:28px;font-weight:600;letter-spacing:-.02em;padding:10px 0}.mmenu a:hover{text-decoration:none;color:var(--link)}}
+</style>
+<nav><div class="w">
+  <a class="brand" href="#top">Go Back</a>
+  <div class="links"><a href="#speakers">강사</a><a href="#schedule">일정</a><a href="#fee">회비·환불</a><a href="#staff">스텝</a><a href="#partners">협력팀</a><a href="#place">오시는 길</a><a href="#faq">질문</a></div>
+  <a class="btn" href="#apply">신청하기</a>
+  <button class="mbtn" type="button" id="mbtn" aria-label="메뉴 열기" aria-expanded="false"><i></i></button>
+</div>
+<div class="mmenu" id="mmenu"><a href="#speakers">강사</a><a href="#schedule">일정</a><a href="#fee">회비·환불</a><a href="#apply">수련회 신청</a><a href="#staff">스텝 모집</a><a href="#partners">협력 찬양팀</a><a href="#poster">포스터</a><a href="#place">오시는 길</a><a href="#faq">자주 묻는 질문</a></div>
+</nav>
+
+<style>
+.hero{position:relative;background:#04313a;color:#fff;overflow:hidden}
+.hero picture img{width:100%;height:100%;object-fit:cover}
+.hero .txt{position:relative;z-index:1}
+.hero .eb{font-size:clamp(17px,1.9vw,21px);font-weight:600;margin:0 0 10px;color:#bdeff3}
+.hero h1{font-size:clamp(48px,8.4vw,96px);line-height:1.02;letter-spacing:-.04em;margin:0;font-weight:800}
+.hero .sub{font-size:clamp(21px,2.6vw,28px);font-weight:500;margin:16px 0 30px;color:#e3f6f7;letter-spacing:-.02em}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.75)}.hero .btn.ghost:hover{background:#fff;color:#04313a}
+.hero .date{margin-top:34px;font-size:17px;color:#d5f1f3;font-weight:500}
+@media(min-width:735px){
+ .hero{min-height:min(84svh,760px);display:flex;align-items:center}
+ .hero picture{position:absolute;inset:0}
+ .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,40,48,.72),rgba(3,40,48,.25) 52%,transparent 70%)}
+ .hero .txt{z-index:2;width:100%;max-width:1024px;margin:0 auto;padding:80px max(22px,4vw)}
+ .hero .txt>*{max-width:560px}
+}
+@media(max-width:734px){.hero{display:flex;flex-direction:column-reverse}.hero .txt{padding:48px 22px 36px}.hero picture img{aspect-ratio:3/4}.hero .date{margin-top:24px}}
+</style>
+<header class="hero" id="top">
+  <picture><source media="(max-width:734px)" srcset="img/sea_tall.jpg"><img src="img/sea_wide.jpg" alt="하늘에서 내려다본 푸른 바다와 하얀 파도, 모래사장"></picture>
+  <div class="txt">
+    <p class="eb">2027 부울경 청년대학생 겨울연합수련회</p>
+    <h1>찬양 그리고<br>고백.</h1>
+    <p class="sub">Go Back, 여호와께 돌아가자</p>
+    <div class="cta"><a class="btn" href="#apply" data-retreat>수련회 신청</a><a class="btn ghost" id="staffTop" data-staff href="#staff">스텝 신청</a></div>
+    <p class="date">2027. 1. 25(월) – 28(목) · 양산 감림산 기도원</p>
+  </div>
+<div class="waves" aria-hidden="true">
+<svg class="w1" viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 34 Q 75 12 150 34 T 300 34 T 450 34 T 600 34 T 750 34 T 900 34 T 1050 34 T 1200 34 V70 H0Z" fill="var(--bg)"/></svg>
+<svg class="w2" viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 46 Q 75 32 150 46 T 300 46 T 450 46 T 600 46 T 750 46 T 900 46 T 1050 46 T 1200 46 V70 H0Z" fill="var(--bg)"/></svg>
+<svg class="w3" viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 58 Q 75 50 150 58 T 300 58 T 450 58 T 600 58 T 750 58 T 900 58 T 1050 58 T 1200 58 V70 H0Z" fill="var(--bg)"/></svg>
+</div>
+</header>
+
+<style>
+.hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:center}
+.hl b{display:block;font-size:clamp(30px,4.4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.035em;white-space:nowrap;background:linear-gradient(120deg,#0a7d8c,#0071e3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl span{display:block;margin-top:8px;font-size:15px;color:var(--sub)}
+@media(max-width:734px){.hl{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}}
+</style>
+<section class="band" style="padding-block:clamp(56px,7vw,88px)"><div class="w hl">
+  <div><b>3박 4일</b><span>2027년 1월 25일 – 28일</span></div>
+  <div><b>10만원</b><span>1인 회비, 선입금 3만원</span></div>
+  <div><b>3번의 밤</b><span>찬양과 저녁집회</span></div>
+  <div><b>부울경</b><span>청년대학생 연합</span></div>
+</div></section>
+
+<style>
+.verse{font-size:clamp(28px,4.6vw,48px);line-height:1.22;font-weight:700;letter-spacing:-.03em;max-width:860px;margin:0 auto;text-wrap:balance}
+.verse em{font-style:normal;background:linear-gradient(90deg,#3fd0d8,#2997ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .ref{color:#86868b;margin:20px 0 0}
+.intro{max-width:640px;margin:44px auto 0;font-size:19px;color:#a1a1a6}
+</style>
+<section class="band dark c" id="about"><div class="w">
+  <p class="verse"><em>오라 우리가 여호와께로 돌아가자.</em> 여호와께서 우리를 찢으셨으나 도로 낫게 하실 것이요 우리를 치셨으나 싸매어 주실 것임이라</p>
+  <p class="ref">호세아 6:1</p>
+  <p class="intro"><span class="nw">분주한 일상에서</span> <span class="nw">멀어진 마음을 내려놓고,</span> <span class="nw">찬양으로 하나님 앞에</span> <span class="nw">다시 서는 나흘.</span> <br class="bk"><span class="nw">부산·울산·경남의 청년대학생들이</span> <span class="nw">한자리에서</span> <span class="nw">우리의 고백을 다시 시작합니다.</span></p>
+</div></section>
+
+<style>
+.gal-wrap{position:relative}
+.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px calc(max(0px,(100vw - 980px)/2) + max(22px,4vw)) 24px;scroll-padding-inline:calc(max(0px,(100vw - 980px)/2) + max(22px,4vw))}
+.gal::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(260px,30vw,340px);scroll-snap-align:start;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:3/4;background:#1d1d1f;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.card::after{content:"";position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.card .t{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:24px 26px 26px}
+.card .k{font-size:14px;font-weight:600;color:#9fe7ee;margin:0 0 4px}
+.card h3{font-size:26px;line-height:1.15;margin:0;letter-spacing:-.025em;font-weight:700}
+.card p{margin:6px 0 0;font-size:15px;color:#d2d2d7;line-height:1.35}
+.card.mono{background:linear-gradient(160deg,#0a7d8c,#04313a)}
+.card.mono .mk{position:absolute;top:28px;left:26px;font-size:15px;font-weight:600;color:#bdeff3}
+.paddles{display:flex;justify-content:flex-end;gap:12px;max-width:980px;margin:0 auto;padding:0 max(22px,4vw)}
+.paddles button{width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.paddles button:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)}
+.paddles button:disabled{opacity:.35;cursor:default}
+@media(max-width:734px){.paddles{display:none}.gal{gap:14px;padding-bottom:8px}.card{flex-basis:78vw;border-radius:22px}.card h3{font-size:24px}}
+.gtitle{font-size:clamp(24px,3vw,28px);font-weight:700;letter-spacing:-.02em;margin:0;max-width:980px;margin:clamp(48px,6vw,72px) auto 18px;padding:0 max(22px,4vw)}
+</style>
+<section class="band alt" id="speakers">
+  <div class="w head"><h2>말씀으로, 다시.</h2><p class="lead"><span class="nw">다섯 번의 예배와 집회,</span> <span class="nw">네 번의 특강,</span> <span class="nw">그리고 공동체와 찬양.</span></p></div>
+  <h3 class="gtitle" style="margin-top:0">예배와 저녁집회</h3>
+  <div class="gal-wrap"><div class="gal" id="g1"></div><div class="paddles" data-for="g1"><button type="button" aria-label="이전">‹</button><button type="button" aria-label="다음">›</button></div></div>
+  <h3 class="gtitle">특강 · 공동체 · 미니콘서트 · 찬양</h3>
+  <div class="gal-wrap"><div class="gal" id="g2"></div><div class="paddles" data-for="g2"><button type="button" aria-label="이전">‹</button><button type="button" aria-label="다음">›</button></div></div>
+</section>
+
+<style>
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--alt);border-radius:980px;padding:4px;gap:2px;margin:0 0 40px}
+.seg button{border:0;background:none;font:inherit;font-size:14px;color:var(--ink);min-height:40px;padding:0 18px;border-radius:980px;cursor:pointer}
+.seg button[aria-selected=true]{background:var(--card);box-shadow:0 1px 5px rgba(0,0,0,.14);font-weight:600}
+.seg .s{display:none}
+@media(max-width:734px){.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}.seg button{padding:0 4px;font-size:14px}.seg .l{display:none}.seg .s{display:inline}}
+.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.day{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(24px,6vw,80px);align-items:start}
+.dayh b{display:block;font-size:clamp(44px,6vw,64px);line-height:1;font-weight:700;letter-spacing:-.04em}
+.dayh span{display:block;font-size:21px;color:var(--sub);margin-top:10px;font-weight:500}
+.dayh p{color:var(--sub);font-size:15px;margin:18px 0 0}
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}
+.tl time{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.02em}
+.tl .n{font-size:19px;font-weight:600;line-height:1.3}
+.tl .d{font-size:15px;color:var(--sub);margin-top:3px}
+.tl li.hi time,.tl li.hi .n{color:var(--link)}
+@media(max-width:734px){.day{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:4.2em minmax(0,1fr);gap:10px}.tl time{font-size:18px}.tl .n{font-size:17px}}
+</style>
+<section class="band" id="schedule"><div class="w">
+  <div class="head"><h2>나흘의 흐름.</h2><p class="lead">낮에는 특강과 나눔, 밤에는 찬양과 집회.</p></div>
+  <div class="seg" role="tablist" id="seg"></div>
+  <div id="dayview"></div>
+</div></section>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tile{background:var(--card);border-radius:28px;padding:clamp(28px,3.4vw,44px)}
+.tile .big{font-size:clamp(44px,6vw,64px);font-weight:700;letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.tile .lb{font-size:17px;color:var(--sub);margin-top:10px;font-weight:500}
+.tile .sm{font-size:15px;color:var(--sub);margin:16px 0 0}
+.tile h3{font-size:24px;margin:0 0 14px;letter-spacing:-.02em}
+.acct{font-size:clamp(24px,3vw,30px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile ul{margin:18px 0 0;padding-left:1.1em;color:var(--sub);font-size:15px}.tile li{margin:5px 0}
+.rt{width:100%;border-collapse:collapse;font-size:17px}
+.rt td{padding:14px 0;border-bottom:1px solid var(--line)}
+.rt td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px}
+.copy{margin-top:16px;min-height:36px;padding:0 16px;font-size:14px}
+.guest{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,5vw,56px);align-items:center}.guest p{margin:0;font-size:17px;color:var(--sub)}
+@media(max-width:734px){.guest{grid-template-columns:minmax(0,1fr)}.bento{grid-template-columns:minmax(0,1fr)}.tile{border-radius:22px}}
+</style>
+<section class="band alt" id="fee"><div class="w">
+  <div class="head"><h2>먼저 입금하면, 먼저 머뭅니다.</h2><p class="lead"><span class="nw">선입금으로 등록이 확정되고,</span> <span class="nw">숙소는 선입금 순서대로 배정됩니다.</span></p></div>
+  <div class="bento">
+    <div class="tile"><div class="big">3만원</div><div class="lb">선입금 · 신청 후 7일 이내</div><p class="sm"><span class="nw">7일 안에 입금하지 않으면</span> <span class="nw">신청이 자동 취소됩니다.</span></p></div>
+    <div class="tile"><div class="big">7만원</div><div class="lb">잔금 · 1월 10일(주일)까지</div><p class="sm"><span class="nw">부분 참석도</span> <span class="nw">회비는 1인 10만원으로 같습니다.</span></p></div>
+    <div class="tile">
+      <h3>입금 계좌</h3>
+      <div class="acct">농협 3010381369751</div>
+      <div class="lb">예금주 동래제일교회</div>
+      <button class="btn ghost copy" type="button" id="copyAcct">계좌번호 복사</button>
+      <ul><li>입금자명 뒤에 선입금은 '선', 잔금은 '잔'.<br>예) 홍길동선</li><li>단체는 교회명+인원. 예) 동래제일12선</li></ul>
+    </div>
+    <div class="tile">
+      <h3>환불 규정</h3>
+      <table class="rt"><tbody><tr><td>1월 10일까지</td><td>선입금 제외 전액</td></tr><tr><td>1월 11일 – 18일</td><td>50%</td></tr><tr><td>1월 19일 이후</td><td>환불 불가</td></tr></tbody></table>
+      <p class="sm"><span class="nw">환불이 어려운 기간에는</span> <span class="nw">같은 교회 안에서</span> <span class="nw">양도할 수 있습니다</span> <span class="nw">(사전 연락 필수).</span></p>
+    </div>
+    <div class="tile guest"><div><div class="big">1만원</div><div class="lb">저녁집회만 참석할 때</div></div><p><span class="nw">저녁집회만 참석하시는 분은</span> <span class="nw">오시는 날 현장 본부에서</span> <span class="nw">1만원을 내면</span> <span class="nw">게스트 명찰을 받고</span> <span class="nw">집회에 참석할 수 있습니다.</span></p></div>
+  </div>
+</div></section>
+
+<style>
+.apply{display:grid;grid-template-columns:minmax(0,1fr)}
+.ap{border-radius:28px;padding:clamp(40px,6vw,80px);display:flex;flex-direction:column;align-items:center;text-align:center;min-height:380px;justify-content:center}
+.ap.a{background:linear-gradient(180deg,rgba(3,40,48,.55),rgba(3,40,48,.82)),url(img/sea_wide.jpg) center/cover #04313a;color:#fff;min-height:460px}
+.ap .fine{font-size:14px;margin:22px 0 0;color:#bfe3e6;max-width:520px}
+.ap.b{background:var(--alt)}
+.ap .k{font-size:15px;font-weight:600;margin:0 0 8px;opacity:.85}
+.ap h3{font-size:clamp(36px,5vw,56px);line-height:1.1;letter-spacing:-.03em;margin:0}
+.ap p{font-size:clamp(17px,2vw,21px);margin:16px 0 32px;line-height:1.5;max-width:560px}
+.ap.a p{color:#d5f1f3}.ap.b p{color:var(--sub)}
+.ap .btn{min-height:52px;padding:0 32px;font-size:19px}
+.ap.a .btn{background:#fff;color:#04313a;border-color:#fff}
+.note2{font-size:13px;margin:12px 0 0;opacity:.8}
+.grp{margin:28px 0 0;color:var(--sub);font-size:15px;text-align:center}
+@media(max-width:734px){.apply{grid-template-columns:minmax(0,1fr)}.ap{min-height:0;border-radius:22px}}
+</style>
+<section class="band" id="apply"><div class="w">
+  <div class="head c"><h2>함께 가요.</h2><p class="lead"><span class="nw">우리의 찬양과 우리의 고백으로</span> <span class="nw">여호와께 돌아가는 시간.</span></p></div>
+  <div class="apply">
+    <div class="ap a">
+      <p class="k">2027. 1. 25 – 28 · 양산 감림산 기도원</p>
+      <h3>수련회 참가 신청</h3>
+      <p><span class="nw">지친 마음 그대로 오세요.</span> <br class="bk"><span class="nw">멀어진 자리에서</span> <span class="nw">다시 부르는 찬양이,</span> <span class="nw">다시 드리는 고백이</span> <br class="bk"><span class="nw">우리를 하나님께로 데려갑니다.</span></p>
+      <a class="btn" href="#apply" data-retreat id="retreatBtn">지금 신청하기</a>
+      <p class="fine"><span class="nw">신청 후 7일 안에</span> <span class="nw">선입금 3만원을 보내면</span> <span class="nw">등록이 확정되고,</span> <span class="nw">숙소는 선입금 순서대로 배정됩니다.</span></p>
+      <p class="note2" id="retreatNote">참가 신청 구글폼 링크를 연결하면 이 버튼이 바로 열립니다.</p>
+    </div>
+  </div>
+  <p class="grp"><span class="nw">교회 단위 단체 신청은</span> <span class="nw">엑셀 단체 신청서로 받습니다.</span> <span class="nw">송민호 목사(010-7917-7597)에게</span> <span class="nw">양식을 요청해 주세요.</span></p>
+</div></section>
+
+<style>
+.staff .teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#424245;border-radius:22px;overflow:hidden;margin:0 auto 36px;max-width:760px}
+.staff .teams div{background:#1d1d1f;padding:26px 16px;font-size:19px;font-weight:600}
+.staff .teams span{display:block;font-size:13px;color:#86868b;font-weight:400;margin-top:4px}
+.staff .facts{display:flex;justify-content:center;gap:clamp(24px,6vw,72px);flex-wrap:wrap;margin:0 0 36px}
+.staff .facts b{display:block;font-size:28px;letter-spacing:-.03em}
+.staff .facts span{font-size:14px;color:#86868b}
+@media(max-width:734px){.staff .teams{grid-template-columns:repeat(2,minmax(0,1fr))}.staff .teams div{padding:20px 10px;font-size:17px}.staff .facts{flex-direction:column;gap:18px}}
+</style>
+<section class="band dark c staff" id="staff"><div class="w">
+  <div class="head"><h2>함께 섬길 스텝을 찾습니다.</h2><p class="lead"><span class="nw">한 사람의 섬김이</span> <span class="nw">수백 명의 예배를 엽니다.</span></p></div>
+  <div class="teams">
+    <div>진행팀<span>프로그램 진행</span></div><div>본부팀<span>등록·운영 지원</span></div><div>안내팀<span>동선·좌석 안내</span></div>
+    <div>음향·영상·미디어팀<span>예배 기술</span></div><div>의전팀<span>강사 섬김</span></div><div>의료팀<span>응급·건강 관리</span></div>
+  </div>
+  <div class="facts"><div><b>면제</b><span>스텝 회비</span></div><div><b>1월 초</b><span><span class="nw">스텝 사전 모임,</span> <span class="nw">날짜·장소 추후 안내</span></span></div></div>
+  <a class="btn" data-staff href="https://docs.google.com/forms/d/e/1FAIpQLSd9r-dMIRcNkRdInioo42Dq23b6VoUjUchWcc83-ilXVZSRzg/viewform">스텝 신청하기</a>
+</div></section>
+
+<style>
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.lg{background:#fff;border-radius:24px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:28px;border:1px solid light-dark(transparent,#2c2c2e)}
+.lg img{max-width:82%;max-height:62%;object-fit:contain}
+.lg.tall img{max-height:74%}
+.ln{text-align:center;margin-top:14px;font-size:17px;font-weight:600}
+.ln span{display:block;font-size:13px;color:var(--sub);font-weight:400;margin-top:2px}
+.pnote{margin:40px auto 0;max-width:640px;text-align:center;color:var(--sub);font-size:15px}
+@media(max-width:834px){.logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lg{border-radius:20px;padding:18px}.lg img{max-width:90%;max-height:70%}.ln{font-size:15px}}
+</style>
+<section class="band alt" id="partners"><div class="w">
+  <div class="head c"><h2>함께하는 찬양팀.</h2><p class="lead"><span class="nw">이번 수련회를 위해</span> <span class="nw">기도로 함께 동역하는</span> <span class="nw">부산의 찬양팀들을 소개합니다.</span></p></div>
+  <div class="logos">
+    <div><div class="lg"><img src="img/devotion.png" alt="디보션 미니스트리 로고"></div><p class="ln">디보션 미니스트리<span>Devotion Ministry</span></p></div>
+    <div><div class="lg"><img src="img/danbi.png" alt="단비워십 로고" style="max-width:94%"></div><p class="ln">단비워십<span>Danbi Worship</span></p></div>
+    <div><div class="lg"><img src="img/ek.png" alt="에클레시아 미니스트리 로고"></div><p class="ln">에클레시아 미니스트리<span>Ecclesia Ministry</span></p></div>
+    <div><div class="lg"><img src="img/arkers.png" alt="디아커스 미니스트리 로고"></div><p class="ln">디아커스 미니스트리<span>The Arkers Ministry</span></p></div>
+  </div>
+  <p class="pnote"><span class="nw">스텝 혹은 기도로 함께하는 찬양팀은</span> <span class="nw">협력팀으로 포스터와 홍보물에</span> <span class="nw">이름과 로고가 실립니다.</span> <br class="bk"><span class="nw">협력을 원하는 팀은</span> <span class="nw">아래 연락처로 문의해 주세요.</span></p>
+</div></section>
+
+<style>
+.poster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.poster img{border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.18);width:100%}
+.poster .btn{margin-top:28px}
+@media(max-width:734px){.poster{grid-template-columns:minmax(0,1fr)}.poster .pt{order:-1}}
+</style>
+<section class="band" id="poster"><div class="w poster">
+  <img src="img/poster.jpg" alt="2027 부울경 청년대학생 겨울연합수련회 포스터">
+  <div class="pt"><h2>공식 포스터.</h2><p class="lead">교회 게시판과 단체방에 함께 나눠 주세요.</p><a class="btn ghost" href="img/poster.jpg">포스터 크게 보기</a></div>
+</div></section>
+
+<style>
+.place{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+.mapc{border-radius:28px;overflow:hidden;position:relative;min-height:320px;background:#e3eef0}
+.mapc svg{position:absolute;inset:0;width:100%;height:100%}
+.mapc .pin{position:absolute;left:24px;top:24px;text-align:left;background:rgba(255,255,255,.92);color:#1d1d1f;border-radius:18px;padding:16px 20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:86%}
+.mapc .pin b{display:block;font-size:19px}.mapc .pin span{font-size:14px;color:#6e6e73}
+.addr{font-size:clamp(22px,2.6vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.maps{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:734px){.place{grid-template-columns:minmax(0,1fr)}.mapc{min-height:240px;border-radius:22px}}
+</style>
+<section class="band alt" id="place"><div class="w">
+  <div class="head"><h2>오시는 길.</h2><p class="lead">1월 25일 오후 1시까지 도착해 주세요.</p></div>
+  <div class="place">
+    <div class="mapc"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f7f8"/><stop offset="1" stop-color="#e3eef0"/></linearGradient></defs>
+<rect width="600" height="420" fill="url(#sk)"/>
+<path d="M0 300 C70 262 130 236 200 248 C260 258 300 212 360 206 C430 199 480 246 600 230 V420 H0Z" fill="#c9dcdf"/>
+<path d="M0 340 C90 318 170 300 250 312 C320 322 380 290 450 294 C520 298 560 318 600 312 V420 H0Z" fill="#9fc0c4"/>
+<g transform="translate(372 262)" fill="#fff">
+<rect x="-20" y="10" width="40" height="28"/><path d="M-25 12 L0 -8 L25 12Z"/>
+<rect x="-0.9" y="-26" width="1.8" height="19" fill="#5d8a8f"/><rect x="-5" y="-21" width="10" height="1.8" fill="#5d8a8f"/>
+</g>
+<path d="M0 372 C110 356 230 350 340 358 C450 366 530 356 600 360 V420 H0Z" fill="#6f9da2"/>
+</svg><div class="pin"><b>감림산 기도원 대성전</b><span>경상남도 양산시 하북면 감림산길 55</span></div></div>
+    <div class="tile">
+      <h3>주소</h3>
+      <div class="addr">경상남도 양산시 하북면<br>감림산길 55</div>
+      <div class="lb">감림산 기도원 대성전</div>
+      <button class="btn ghost copy" type="button" id="copyAddr">주소 복사</button>
+      <div class="maps"><a class="btn" href="https://map.naver.com/p/search/%EA%B0%90%EB%A6%BC%EC%82%B0%EA%B8%B0%EB%8F%84%EC%9B%90">네이버 지도</a><a class="btn ghost" href="https://map.kakao.com/link/search/%EA%B0%90%EB%A6%BC%EC%82%B0%EA%B8%B0%EB%8F%84%EC%9B%90">카카오맵</a></div>
+      <p class="sm"><span class="nw">교회 단체 이동이 어렵거나</span> <span class="nw">차량 지원이 필요하면</span> <span class="nw">신청서에 표시해 주세요.</span></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.faq{max-width:780px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:24px 44px 24px 0;font-size:19px;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:18px;font-size:28px;font-weight:300;color:var(--sub)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 24px;color:var(--sub)}
+</style>
+<section class="band" id="faq"><div class="w">
+  <div class="head c"><h2>자주 묻는 질문.</h2></div>
+  <div class="faq">
+    <details><summary>일부 일정만 참석해도 되나요?</summary><p>네, 부분 참석도 가능합니다. 신청서에 참석 일정을 적어 주세요. 회비는 1인 10만원으로 같습니다.</p></details>
+    <details><summary>저녁집회만 참석할 수 있나요?</summary><p>네. 참석하시는 날 현장 본부에 오셔서 1만원을 내면 게스트 명찰을 받고 저녁집회에 참석할 수 있습니다.</p></details>
+    <details><summary>등록은 언제 확정되나요?</summary><p>신청서를 낸 뒤 7일 안에 선입금 3만원을 보내면 확정됩니다. 7일 안에 입금하지 않으면 자동 취소됩니다.</p></details>
+    <details><summary>숙소는 어떻게 배정되나요?</summary><p>선입금을 마친 순서대로 선착순 배정합니다.</p></details>
+    <details><summary>사정이 생겨 못 가게 되면요?</summary><p>1월 10일까지는 선입금을 제외한 전액, 11일부터 18일까지는 50%를 환불합니다. 19일 이후에는 환불이 어렵지만 같은 교회 안의 다른 참석자에게 양도할 수 있습니다.</p></details>
+    <details><summary>스텝도 수련회에 참석하나요?</summary><p>네. 스텝은 회비 없이 수련회 전 일정을 함께하며 맡은 팀에서 섬깁니다. 1월 초 사전 모임에 꼭 참석해 주세요.</p></details>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--alt);color:var(--sub);font-size:12px;padding:20px 0 36px}
+footer .w{max-width:1024px}
+footer .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+footer .ct{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+footer .ctl{font-size:14px}
+footer b{color:var(--ink);font-weight:500}
+</style>
+<footer id="contact"><div class="w">
+  <div class="top"><div><div class="ctl"><span class="nw">문의 · 송민호 목사,</span> <span class="nw">홀리웨이브 디렉터</span></div><div class="ct">010-7917-7597</div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#apply" data-retreat style="font-size:14px;min-height:36px">수련회 신청</a><a class="btn ghost" data-staff href="https://docs.google.com/forms/d/e/1FAIpQLSd9r-dMIRcNkRdInioo42Dq23b6VoUjUchWcc83-ilXVZSRzg/viewform" style="font-size:14px;min-height:36px">스텝 신청</a></div></div>
+  <p style="margin:0">주최 <b>동래제일교회 홀리웨이브</b> · 협력 디보션 미니스트리, 단비워십, 에클레시아 미니스트리, 디아커스 미니스트리</p>
+  <p style="margin:6px 0 0">2027. 1. 25(월) – 28(목) · 경상남도 양산시 하북면 감림산길 55 감림산 기도원 대성전</p>
+</div></footer>
+
+<script>
+{
+/* 참가 신청 구글폼 주소를 여기에 넣으면 모든 '수련회 신청' 버튼이 그 폼으로 연결됩니다. */
+const RETREAT_FORM='https://docs.google.com/forms/d/1fA1W2GSxLJGvoKo4xroV9GwfJcJ-S0qd6COZboFiBUM/viewform';
+const STAFF_FORM='https://docs.google.com/forms/d/e/1FAIpQLSd9r-dMIRcNkRdInioo42Dq23b6VoUjUchWcc83-ilXVZSRzg/viewform';
+if(RETREAT_FORM){document.querySelectorAll('[data-retreat]').forEach(a=>{a.href=RETREAT_FORM;a.target='_blank';a.rel='noopener'});document.getElementById('retreatNote').hidden=true}
+document.querySelectorAll('[data-staff]').forEach(a=>{a.href=STAFF_FORM;a.target='_blank';a.rel='noopener'});
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const g1=[
+ ['개회예배 · 25일 오후 2시','이광은 목사','동래제일교회 담임','leekh'],
+ ['첫째 날 저녁집회 · 25일','임형규 목사','라이트하우스 서울숲 담임','limhg'],
+ ['둘째 날 저녁집회 · 26일','홍정수 목사','프레시네트워크 사무국장','hongjs'],
+ ['셋째 날 저녁집회 · 27일','윤지훈 목사','시심교회 담임 · 백석대 교목','yoonjh'],
+ ['폐회예배 · 28일 오전 10시','송민호 목사','홀리웨이브 디렉터','songmh']];
+const g2=[
+ ['특강 1 · 26일 오전','전혁 목사','예람워십','jeonh'],
+ ['특강 2 · 26일 오후','진소영 교수','브라운워십','jinsy'],
+ ['특강 3 · 27일 오전','이영진 대표간사','팀룩워십','leeyj'],
+ ['특강 4 · 27일 오후','김준영 대표','제이어스 미니스트리','kimjy'],
+ ['공동체 시간 · 25일','정도환 목사','좋은공간 커뮤니티 공동대표','jeongdh'],
+ ['미니콘서트 · 25일','현지혜 간사','제이어스 미니스트리','hyunjh'],
+ ['매일 저녁 찬양','홀리웨이브','동래제일교회 찬양사역팀','holywave']];
+const card=([k,n,r,img])=>img
+ ?`<article class="card"><img src="img/${img}.jpg" alt="${esc(n)}" loading="lazy"><div class="t"><p class="k">${esc(k)}</p><h3>${esc(n)}</h3><p>${esc(r)}</p></div></article>`
+ :`<article class="card mono"><span class="mk">Go Back 2027</span><div class="t"><p class="k">${esc(k)}</p><h3>${esc(n)}</h3><p>${esc(r)}</p></div></article>`;
+document.getElementById('g1').innerHTML=g1.map(card).join('');
+document.getElementById('g2').innerHTML=g2.map(card).join('');
+document.querySelectorAll('.paddles').forEach(p=>{
+  const g=document.getElementById(p.dataset.for),[prev,next]=p.querySelectorAll('button');
+  const step=()=>(g.querySelector('.card')?.offsetWidth||300)+20;
+  const upd=()=>{prev.disabled=g.scrollLeft<4;next.disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4};
+  prev.addEventListener('click',()=>g.scrollBy({left:-step(),behavior:'smooth'}));
+  next.addEventListener('click',()=>g.scrollBy({left:step(),behavior:'smooth'}));
+  g.addEventListener('scroll',upd,{passive:true});
+  g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()});
+  g.tabIndex=0;const ro=new ResizeObserver(upd);ro.observe(g);upd();
+});
+
+const days=[
+ {tab:'1월 25일 (월)',short:'25일 월',big:'Day 1',sub:'1월 25일 월요일',note:'오후 1시까지 도착해 주세요.',items:[['13:00','입회 및 숙소배정',''],['14:00','개회예배','이광은 목사 · 동래제일교회 담임',1],['15:00','미니콘서트','현지혜 간사 · 제이어스 미니스트리'],['16:00','공동체 시간','정도환 목사 · 좋은공간 커뮤니티 공동대표'],['17:30','조별 첫 나눔',''],['18:00','저녁식사','조별'],['20:00','찬양','홀리웨이브'],['21:00','저녁집회','임형규 목사 · 라이트하우스 서울숲 담임',1],['23:00','정리 후 취침','']]},
+ {tab:'1월 26일 (화)',short:'26일 화',big:'Day 2',sub:'1월 26일 화요일',note:'',items:[['08:00','기상 및 세면',''],['09:00','조별 QT 및 식사',''],['10:00','특강 1','전혁 목사 · 예람워십'],['12:00','점심식사','조별'],['14:00','특강 2','진소영 교수 · 브라운워십'],['16:00','교회별 모임 1',''],['18:00','저녁식사','교회별'],['20:00','찬양','홀리웨이브'],['21:00','저녁집회','홍정수 목사 · 프레시네트워크 사무국장',1],['23:00','정리 후 취침','']]},
+ {tab:'1월 27일 (수)',short:'27일 수',big:'Day 3',sub:'1월 27일 수요일',note:'',items:[['08:00','기상 및 세면',''],['09:00','조별 QT 및 식사',''],['10:00','특강 3','이영진 대표간사 · 팀룩워십'],['12:00','점심식사','조별'],['14:00','특강 4','김준영 대표 · 제이어스 미니스트리'],['16:00','교회별 모임 2',''],['18:00','저녁식사','교회별'],['20:00','찬양','홀리웨이브'],['21:00','저녁집회','윤지훈 목사 · 시심교회 담임, 백석대 교목',1],['23:00','정리 후 취침','']]},
+ {tab:'1월 28일 (목)',short:'28일 목',big:'Day 4',sub:'1월 28일 목요일',note:'오전 11시에 일정을 마칩니다.',items:[['08:00','기상 및 세면',''],['09:00','아침식사 및 짐정리',''],['10:00','폐회예배','송민호 목사 · 홀리웨이브 디렉터',1],['11:00','집으로','']]}];
+const seg=document.getElementById('seg'),view=document.getElementById('dayview');
+seg.innerHTML=days.map((d,i)=>`<button type="button" role="tab" aria-selected="${i===0}"><span class="l">${esc(d.tab)}</span><span class="s">${esc(d.short)}</span></button>`).join('');
+const show=i=>{[...seg.children].forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));const d=days[i];
+ view.innerHTML=`<div class="day"><div class="dayh"><b>${esc(d.big)}</b><span>${esc(d.sub)}</span>${d.note?`<p>${esc(d.note)}</p>`:''}</div><ol class="tl">${d.items.map(([t,n,w,h])=>`<li${h?' class="hi"':''}><time>${esc(t)}</time><div><div class="n">${esc(n)}</div>${w?`<div class="d">${esc(w)}</div>`:''}</div></li>`).join('')}</ol></div>`};
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...seg.children].indexOf(b))});
+seg.addEventListener('keydown',e=>{const i=[...seg.children].findIndex(b=>b.getAttribute('aria-selected')==='true');let n=i;if(e.key==='ArrowRight')n=Math.min(3,i+1);if(e.key==='ArrowLeft')n=Math.max(0,i-1);if(n!==i){show(n);seg.children[n].focus()}});
+show(0);
+
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce&&'IntersectionObserver' in window){
+  const sel=['.hl>div','.verse','.ref','.intro','.head','.gtitle','.gal-wrap','.seg','#dayview','.tile','.ap','.grp','.staff .teams','.staff .facts','.logos>div','.pnote','.poster img','.poster .pt','.mapc','.faq details'];
+  const els=[...document.querySelectorAll(sel.join(','))];
+  const vh=innerHeight;
+  els.forEach(el=>{if(el.getBoundingClientRect().top>vh*0.95){el.classList.add('rv')}});
+  document.documentElement.classList.add('motion');
+  const groups=new Map();
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target;const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));const i=Math.max(0,sib.indexOf(el));el.style.transitionDelay=Math.min(i,5)*80+'ms';el.classList.add('in');io.unobserve(el)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.filter(el=>el.classList.contains('rv')).forEach(el=>io.observe(el));
+  setTimeout(()=>els.forEach(el=>el.classList.add('in')),12000);
+}
+const nav=document.querySelector('nav'),mb=document.getElementById('mbtn');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');document.body.style.overflow=o?'hidden':''});
+document.querySelectorAll('#mmenu a').forEach(l=>l.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+window.addEventListener('resize',()=>{if(innerWidth>834&&nav.classList.contains('open')){nav.classList.remove('open');document.body.style.overflow=''}});
+const copy=(id,text,label)=>{const b=document.getElementById(id);b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);b.textContent='복사했습니다'}catch(_){b.textContent=text}setTimeout(()=>b.textContent=label,2000)})};
+copy('copyAcct','3010381369751','계좌번호 복사');
+copy('copyAddr','경상남도 양산시 하북면 감림산길 55','주소 복사');
+}
+</script>
+</body>
+</html>
