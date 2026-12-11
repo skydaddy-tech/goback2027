@@ -198,10 +198,35 @@ nav.open .mbtn i{background:transparent}nav.open .mbtn i::before{transform:trans
 .tl li.hi time,.tl li.hi .n{color:var(--link)}
 @media(max-width:734px){.day{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:4.2em minmax(0,1fr);gap:10px}.tl time{font-size:18px}.tl .n{font-size:17px}}
 </style>
+<style>
+.vt{display:flex;gap:8px;margin:0 0 20px}
+.vt button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;min-height:36px;padding:0 16px;border-radius:980px;cursor:pointer}
+.vt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tt-wrap{overflow-x:auto;padding-bottom:6px}
+.tt{display:grid;grid-template-columns:44px repeat(4,minmax(150px,1fr));gap:0 8px;min-width:680px}
+.tt .dh2{text-align:center;padding:10px 4px;border-radius:14px;background:var(--alt);font-weight:700;font-size:15px;margin-bottom:8px}
+.tt .dh2 small{display:block;font-weight:500;color:var(--sub);font-size:12px}
+.tt .axis2,.tt .col2{position:relative;height:calc(16 * var(--hr))}
+.tt{--hr:58px}
+.tt .axis2 span{position:absolute;right:6px;font-size:12px;color:var(--sub);transform:translateY(-50%);font-variant-numeric:tabular-nums}
+.tt .col2::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--hr));opacity:.6}
+.ev{position:absolute;left:0;right:0;border-radius:12px;border:2px solid var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2px 6px;overflow:hidden;line-height:1.2}
+.ev b{font-size:14px;font-weight:700}.ev span{font-size:11.5px;opacity:.85;margin-top:2px}
+.ev.short{flex-direction:row;gap:6px}
+.k-w{background:#0a7d8c;color:#fff}.k-p{background:#8fd3d9;color:#063c43}.k-l{background:#0071e3;color:#fff}.k-c{background:#dcefe6;color:#1f5140}.k-m{background:#f3e9d2;color:#6b5420}.k-s{background:#eceef0;color:#5c6a6e}
+.lgd{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:13px;color:var(--sub)}
+.lgd i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.tt-note{font-size:13px;color:var(--sub);margin-top:6px}
+@media(max-width:734px){.tt{--hr:52px}.ev b{font-size:13px}}
+@media(min-width:735px){.tt-note{display:none}}
+</style>
 <section class="band" id="schedule"><div class="w">
   <div class="head"><h2>나흘의 흐름.</h2><p class="lead">낮에는 특강과 나눔, 밤에는 찬양과 집회.</p></div>
-  <div class="seg" role="tablist" id="seg"></div>
-  <div id="dayview"></div>
+  <div class="vt" id="vt"><button type="button" aria-pressed="true" data-v="day">하루씩 보기</button><button type="button" aria-pressed="false" data-v="all">타임테이블</button></div>
+  <div id="vday"><div class="seg" role="tablist" id="seg"></div>
+  <div id="dayview"></div></div>
+  <div id="vall" hidden><div class="tt-wrap"><div class="tt" id="tt"></div></div><p class="tt-note" id="ttnote">휴대폰에서는 옆으로 밀어 나머지 날짜를 볼 수 있어요.</p>
+  <div class="lgd"><span><i class="k-w"></i>예배·집회</span><span><i class="k-p"></i>찬양·콘서트</span><span><i class="k-l"></i>특강</span><span><i class="k-c"></i>나눔·모임</span><span><i class="k-m"></i>식사</span><span><i class="k-s"></i>생활</span></div></div>
 </div></section>
 
 <style>
@@ -462,6 +487,17 @@ const nav=document.querySelector('nav'),mb=document.getElementById('mbtn');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');document.body.style.overflow=o?'hidden':''});
 document.querySelectorAll('#mmenu a').forEach(l=>l.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
 window.addEventListener('resize',()=>{if(innerWidth>834&&nav.classList.contains('open')){nav.classList.remove('open');document.body.style.overflow=''}});
+
+const kind=n=>/예배|집회/.test(n)?'w':/찬양|콘서트/.test(n)?'p':/특강/.test(n)?'l':/나눔|모임|QT|공동체/.test(n)?'c':/식사/.test(n)?'m':'s';
+const toH=t=>{const[h,m]=t.split(':').map(Number);return h+m/60};
+const tt=document.getElementById('tt');
+let html='<div></div>'+days.map(d=>`<div class="dh2">${esc(d.big)}<small>${esc(d.tab)}</small></div>`).join('');
+html+='<div class="axis2">'+Array.from({length:17},(_,i)=>`<span style="top:calc(${i} * var(--hr))">${String(8+i).padStart(2,'0')}</span>`).join('')+'</div>';
+html+=days.map(d=>'<div class="col2">'+d.items.map((it,j)=>{const s0=toH(it[0]);const e0=j<d.items.length-1?toH(d.items[j+1][0]):s0+1;const len=e0-s0;const who=it[2]?it[2].split(' · ')[0]:'';
+ return `<div class="ev k-${kind(it[1])}${len<1?' short':''}" style="top:calc(${s0-8} * var(--hr));height:calc(${len} * var(--hr))"><b>${esc(it[1])}</b>${who&&len>=1?`<span>${esc(who)}</span>`:''}</div>`}).join('')+'</div>').join('');
+tt.innerHTML=html;
+const vt=document.getElementById('vt');
+vt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...vt.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const all=b.dataset.v==='all';document.getElementById('vall').hidden=!all;document.getElementById('vday').hidden=all});
 const copy=(id,text,label)=>{const b=document.getElementById(id);b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);b.textContent='복사했습니다'}catch(_){b.textContent=text}setTimeout(()=>b.textContent=label,2000)})};
 copy('copyAcct','3010381369751','계좌번호 복사');
 copy('copyAddr','경상남도 양산시 하북면 감림산길 55','주소 복사');
